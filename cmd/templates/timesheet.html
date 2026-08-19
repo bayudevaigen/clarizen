@@ -1,0 +1,49 @@
+{{define "content"}}
+<div class="page-title">Timesheets</div>
+<div class="page-sub">{{.WeekRange}} · Simple View</div>
+
+<div class="panel">
+  <div class="card-body">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;">
+      <span class="mono" style="font-weight:700;">{{.WeekRange}}</span>
+      <div style="display:flex;gap:6px;">
+        <button class="btn" type="button">Settings</button>
+        <button class="btn" type="button">Filters</button>
+        <button class="btn btn-primary" type="button">Submit</button>
+      </div>
+    </div>
+    <div class="table-r">
+      <table>
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Project Customers</th>
+            <th>Name</th>
+            <th>Due Date</th>
+            {{range .Days}}<th>{{.Short}} {{.Num}}</th>{{end}}
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .WorkItems}}
+          <tr>
+            <td style="font-weight:700;">{{.ProjectName}}</td>
+            <td style="color:var(--muted);">{{.Customer}}</td>
+            <td><a href="#">{{.Name}}</a></td>
+            <td>{{.DueDate}}</td>
+            <td class="cell-hours">{{.Mon}}</td>
+            <td class="cell-hours">{{.Tue}}</td>
+            <td class="cell-hours">{{.Wed}}</td>
+            <td class="cell-hours">{{.Thu}}</td>
+            <td class="cell-hours">{{.Fri}}</td>
+            <td class="cell-hours">{{.Sat}}</td>
+            <td class="cell-hours">{{.Sun}}</td>
+            <td class="cell-hours total-cell">{{.Total}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{{end}}

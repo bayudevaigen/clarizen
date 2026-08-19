@@ -1,0 +1,40 @@
+{{define "content"}}
+<div class="page-title">My Work</div>
+<div class="page-sub">Welcome, {{.Username}} · {{.Now}}</div>
+
+<div class="grid">
+  <div class="stat-card">
+    <div class="stat-label">Overdue Tasks</div>
+    <div class="stat-value">{{.Overdue}}</div>
+    <div class="stat-trend {{if gt .Overdue 0}}trend-bad{{else}}trend-up{{end}}">{{if gt .Overdue 0}}perlu perhatian{{else}}bersih{{end}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Tasks Due This Week</div>
+    <div class="stat-value">{{.DueWeek}}</div>
+    <div class="stat-trend trend-up">minggu ini</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Planned Tasks</div>
+    <div class="stat-value">{{.Planned}}</div>
+    <div class="stat-trend trend-up">total aktif</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Tasks at Risk</div>
+    <div class="stat-value">{{.AtRisk}}</div>
+    <div class="stat-trend {{if gt .AtRisk 0}}trend-warn{{else}}trend-up{{end}}">{{if gt .AtRisk 0}}ada risiko{{else}}aman{{end}}</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="stat-card">
+    <div class="stat-label">My Timesheets</div>
+    <div class="stat-value">{{.TsLogged}} h <span style="font-size:12px;color:var(--muted);font-weight:600;">/ {{.TsTarget}} h</span></div>
+    <div class="stat-trend">{{.WeekRange}}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Weekly Workload</div>
+    <div class="stat-value">{{.Workload}}%</div>
+    <div class="stat-trend">kapasitas minggu ini</div>
+  </div>
+</div>
+{{end}}

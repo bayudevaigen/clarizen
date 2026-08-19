@@ -1,0 +1,102 @@
+{{define "app"}}<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{block "title" .}}clarizen{{end}}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Muli:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --nav-bg: #333333; --nav-fg: #cccccc; --nav-active: #1691CA;
+      --bg: #f0f0f0; --fg: #333333; --muted: #666666;
+      --accent: #1691CA; --accent-dark: #0d6b94;
+      --border: #cccccc; --card: #ffffff; --header-bg: #ffffff;
+      --link: #008489;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font-family:'Muli',sans-serif; font-size:12px; }
+    a { text-decoration:none; color:var(--link); }
+    /* Global nav (kiri, gelap) */
+    .global-nav { width:50px; height:100vh; position:fixed; top:0; left:0; background:var(--nav-bg);
+      display:flex; flex-direction:column; align-items:center; z-index:100; }
+    .nav-btn { width:50px; height:44px; display:flex; align-items:center; justify-content:center;
+      color:var(--nav-fg); cursor:pointer; transition:background .15s, color .15s; }
+    .nav-btn:hover { background:rgba(255,255,255,.1); color:#fff; }
+    .nav-btn.active { color:#fff; box-shadow:inset 3px 0 0 var(--nav-active); }
+    .nav-btn svg { width:20px; height:20px; }
+    .nav-bottom { margin-top:auto; }
+    /* Main area */
+    .main { margin-left:50px; min-height:100vh; }
+    .hd-content { background:var(--header-bg); border-bottom:1px solid var(--border); padding:8px 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .hd-content .brand { font-weight:800; font-size:15px; color:var(--fg); display:flex; align-items:center; gap:8px; }
+    .hd-content .brand .mark { width:24px; height:24px; border-radius:4px; background:var(--accent); color:#fff;
+      display:flex; align-items:center; justify-content:center; font-weight:800; font-size:13px; }
+    .hd-user { display:flex; align-items:center; gap:8px; font-size:12px; }
+    .avatar { width:26px; height:26px; border-radius:50%; background:var(--accent); color:#fff;
+      display:flex; align-items:center; justify-content:center; font-weight:700; font-size:11px; }
+    .content { padding:14px; }
+    .page-title { font-size:16px; font-weight:800; margin-bottom:2px; }
+    .page-sub { color:var(--muted); font-size:11px; margin-bottom:14px; }
+    /* Stat cards (dashboard) */
+    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:14px; }
+    .stat-card { background:var(--card); border:1px solid var(--border); border-radius:3px; padding:12px; }
+    .stat-card:hover { box-shadow:0 2px 8px rgba(0,0,0,.08); }
+    .stat-label { font-size:10px; color:var(--muted); font-weight:700; text-transform:uppercase; letter-spacing:.3px; margin-bottom:4px; }
+    .stat-value { font-size:22px; font-weight:800; line-height:1.1; color:var(--fg); }
+    .stat-trend { font-size:11px; font-weight:600; margin-top:4px; color:var(--muted); }
+    .trend-up { color:#1691CA; } .trend-warn { color:#b58900; } .trend-bad { color:#c0392b; }
+    /* Panel / table */
+    .panel { background:var(--card); border:1px solid var(--border); border-radius:3px; }
+    .card-body { padding:12px; }
+    .table-r { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:12px; }
+    thead th { font-size:10px; text-transform:uppercase; letter-spacing:.3px; color:var(--muted);
+      border-bottom:1px solid var(--border); padding:7px 10px; font-weight:700; text-align:left; white-space:nowrap; background:#fafafa; }
+    tbody td { padding:7px 10px; border-bottom:1px solid #eee; white-space:nowrap; }
+    tbody tr:hover { background:#f5f8fa; }
+    .mono { font-family:'Muli',monospace; }
+    .cell-hours { text-align:right; font-weight:600; }
+    .total-cell { font-weight:800; color:var(--accent-dark); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:3px; font-size:10px; font-weight:700; }
+    .badge-admin { background:#e1f0f9; color:var(--accent-dark); }
+    .badge-user { background:#eee; color:#555; }
+    /* Buttons (persis Clarizen: border #ccc, radius 3px) */
+    .btn { display:inline-flex; align-items:center; justify-content:center; background:transparent;
+      border:1px solid var(--border); border-radius:3px; padding:4px 10px; font-size:11px; font-weight:600;
+      color:#484747; cursor:pointer; font-family:'Muli',sans-serif; transition:background .15s, border-color .15s; }
+    .btn:hover { background:#f2f2f2; border-color:#aaa; }
+    .btn:active { transform:translateY(1px); }
+    .btn-primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .btn-primary:hover { background:var(--accent-dark); border-color:var(--accent-dark); color:#fff; }
+    .mobile-nav { display:none; }
+    @media (max-width: 991px) {
+      .global-nav { width:44px; }
+      .main { margin-left:44px; }
+      .grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width: 480px) { .grid { grid-template-columns:1fr; } .content { padding:10px; } }
+    @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+  </style>
+</head>
+<body>
+  <nav class="global-nav">
+    <div class="nav-btn" title="My Work" onclick="location='/dashboard'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg>
+    </div>
+    <div class="nav-btn" title="Timesheets" onclick="location='/timesheet'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    </div>
+    <div class="nav-bottom nav-btn" title="Keluar" onclick="location='/logout'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+    </div>
+  </nav>
+  <div class="main">
+    <div class="hd-content">
+      <div class="brand"><span class="mark">C</span> Clarizen</div>
+      <div class="hd-user"><span>{{.Username}}</span><div class="avatar">{{.Initial}}</div></div>
+    </div>
+    <div class="content">{{template "content" .}}</div>
+  </div>
+</body>
+</html>{{end}}
